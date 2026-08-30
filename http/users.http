@@ -1,6 +1,6 @@
 @baseUrl = http://localhost:8000
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzOWU4YjM5Ny1hOWY3LTRmMzYtOWFkOC05MmY0ZDFmNDQ0MTciLCJleHAiOjE3ODgwNzIwNDN9.KtAejvPe6PCbMzAYTiMLhy4ooxrCXfjUW6f-ELi7N2s
-
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzOWU4YjM5Ny1hOWY3LTRmMzYtOWFkOC05MmY0ZDFmNDQ0MTciLCJleHAiOjE3ODgwOTI1MDN9.eNN33Nljgs3Yw9KhoYoaBUJYyQTdbrctZMKYjbw_LDk
+@landlordAccessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiM2U1OWM5OC0zOWUzLTQ2NmQtODA5OC02YzRkOGFmMGE0MjciLCJleHAiOjE3ODg2OTU5ODh9.oMdAqC0SWjJs1oFlAnP0ly-6YqIpxNLXie1U2oz8RM4
 ### Register
 POST {{baseUrl}}/users/register
 Content-Type: application/json
@@ -12,12 +12,12 @@ Content-Type: application/json
 }
 
 ### Login
-# @name login
 POST {{baseUrl}}/users/login
 Content-Type: application/x-www-form-urlencoded
 
-username=tenant@test.com&password=secret123
+# username=tenant@test.com&password=secret123
+username=landlord@test.com&password=secret123
 
-### Me (токен береться з відповіді запиту "login" вище)
+### Me 
 GET {{baseUrl}}/users/me
 Authorization: Bearer {{accessToken}}

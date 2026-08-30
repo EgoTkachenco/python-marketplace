@@ -1,0 +1,49 @@
+@baseUrl = http://localhost:8000
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzOWU4YjM5Ny1hOWY3LTRmMzYtOWFkOC05MmY0ZDFmNDQ0MTciLCJleHAiOjE3ODgwOTI1MDN9.eNN33Nljgs3Yw9KhoYoaBUJYyQTdbrctZMKYjbw_LDk
+@landlordAccessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiM2U1OWM5OC0zOWUzLTQ2NmQtODA5OC02YzRkOGFmMGE0MjciLCJleHAiOjE3ODg2OTU5ODh9.oMdAqC0SWjJs1oFlAnP0ly-6YqIpxNLXie1U2oz8RM4
+@listingId = ac5269ab-9d20-48c9-adce-1b5abdb67869
+
+
+### Get Listings
+GET {{baseUrl}}/listings
+Authorization: Bearer {{accessToken}}
+
+### Get My Listings
+GET {{baseUrl}}/listings/me
+Authorization: Bearer {{landlordAccessToken}}
+
+### Create Listing
+POST {{baseUrl}}/listings
+Authorization: Bearer {{landlordAccessToken}}
+Content-Type: application/json
+
+{
+    "title": "Test Listing",
+    "description": "Test Description",
+    "price": 100000,
+    "currency": "UAH",
+    "rooms": 1,
+    "city": "Kyiv",
+    "district": "Kyiv",
+    "lat": 50.4501,
+    "lng": 30.5234
+}
+
+### Get Listing
+GET {{baseUrl}}/listings/{{listingId}}
+Authorization: Bearer {{accessToken}}
+
+### Update Listing
+PATCH {{baseUrl}}/listings/{{listingId}}
+Authorization: Bearer {{landlordAccessToken}}
+Content-Type: application/json
+
+{
+    "title": "Updated Test Listing",
+    "description": "Updated Test Description",
+    "price": 150000
+}
+
+### Archive Listing
+DELETE {{baseUrl}}/listings/{{listingId}}
+Authorization: Bearer {{landlordAccessToken}}

@@ -1,0 +1,23 @@
+@baseUrl = http://localhost:8000
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzOWU4YjM5Ny1hOWY3LTRmMzYtOWFkOC05MmY0ZDFmNDQ0MTciLCJleHAiOjE3ODgwNzIwNDN9.KtAejvPe6PCbMzAYTiMLhy4ooxrCXfjUW6f-ELi7N2s
+
+### Register
+POST {{baseUrl}}/users/register
+Content-Type: application/json
+
+{
+  "username": "tenant",
+  "email": "tenant@test.com",
+  "password": "secret123"
+}
+
+### Login
+# @name login
+POST {{baseUrl}}/users/login
+Content-Type: application/x-www-form-urlencoded
+
+username=tenant@test.com&password=secret123
+
+### Me (токен береться з відповіді запиту "login" вище)
+GET {{baseUrl}}/users/me
+Authorization: Bearer {{accessToken}}

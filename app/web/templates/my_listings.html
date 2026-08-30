@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-xl font-bold mb-4">Мої оголошення</h1>
+<div class="flex flex-col gap-3">
+  {% for l in items %}
+  <div id="listing-{{ l.id }}" class="border rounded p-4 bg-white flex justify-between items-center">
+    <div>
+      <div class="font-semibold">{{ l.title }} <span class="text-xs text-gray-500">[{{ l.status.value }}]</span></div>
+      <div class="text-sm text-gray-600">{{ l.city }} · {{ l.rooms }} кімн. · {{ l.price }} {{ l.currency }}</div>
+    </div>
+    {% if l.status != "archived" %}
+    <button
+      class="text-sm text-red-600 hover:underline"
+      hx-delete="/web/listings/{{ l.id }}"
+      hx-target="#listing-{{ l.id }}"
+      hx-swap="outerHTML"
+      hx-confirm="Архівувати оголошення?"
+    >
+      Архівувати
+    </button>
+    {% endif %}
+  </div>
+  {% else %}
+  <p class="text-gray-500">Оголошень ще немає.</p>
+  {% endfor %}
+</div>
+{% endblock %}

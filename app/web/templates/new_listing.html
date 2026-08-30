@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-xl font-bold mb-4">Нове оголошення</h1>
+<form method="post" action="/web/listings/new" class="flex flex-col gap-2 max-w-md">
+  <input name="title" placeholder="назва" class="border rounded px-3 py-2" required>
+  <textarea name="description" placeholder="опис" class="border rounded px-3 py-2" required></textarea>
+  <input name="price" type="number" placeholder="ціна" class="border rounded px-3 py-2" required>
+  <input name="rooms" type="number" placeholder="кімнат" class="border rounded px-3 py-2" required>
+  <input name="city" placeholder="місто" class="border rounded px-3 py-2" required>
+  <input name="district" placeholder="район (необов'язково)" class="border rounded px-3 py-2">
+  <input name="lat" type="number" step="any" placeholder="lat" class="border rounded px-3 py-2" required>
+  <input name="lng" type="number" step="any" placeholder="lng" class="border rounded px-3 py-2" required>
+  <button class="bg-black text-white rounded px-3 py-2">Створити</button>
+</form>
+{% endblock %}

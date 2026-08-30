@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-sm mx-auto bg-white border rounded-lg shadow-sm overflow-hidden">
+  <div class="grid grid-cols-2">
+    <button id="tab-login" onclick="showTab('login')" class="py-3 text-sm font-medium border-b-2 border-black">Увійти</button>
+    <button id="tab-register" onclick="showTab('register')" class="py-3 text-sm font-medium border-b-2 border-transparent text-gray-400">Реєстрація</button>
+  </div>
+
+  <div class="p-6">
+    <div id="panel-login">
+      {% if error == "1" %}<p class="text-red-600 text-sm mb-3">Невірний email або пароль</p>{% endif %}
+      <form method="post" action="/web/login" class="flex flex-col gap-3">
+        <input name="email" type="email" placeholder="email" class="border rounded px-3 py-2 text-sm" required>
+        <input name="password" type="password" placeholder="пароль" class="border rounded px-3 py-2 text-sm" required>
+        <button class="bg-black text-white rounded px-3 py-2 text-sm font-medium hover:bg-gray-800">Увійти</button>
+      </form>
+    </div>
+
+    <div id="panel-register" class="hidden">
+      {% if error == "exists" %}<p class="text-red-600 text-sm mb-3">Такий email вже зареєстрований</p>{% endif %}
+      <form method="post" action="/web/register" class="flex flex-col gap-3">
+        <input name="username" placeholder="ім'я користувача" class="border rounded px-3 py-2 text-sm" required>
+        <input name="email" type="email" placeholder="email" class="border rounded px-3 py-2 text-sm" required>
+        <input name="password" type="password" placeholder="пароль" class="border rounded px-3 py-2 text-sm" required>
+        <select name="role" class="border rounded px-3 py-2 text-sm">
+          <option value="tenant">Орендар (шукаю житло)</option>
+          <option value="landlord">Власник (здаю житло)</option>
+        </select>
+        <button class="bg-gray-900 text-white rounded px-3 py-2 text-sm font-medium hover:bg-gray-800">Зареєструватись</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showTab(name) {
+    const isLogin = name === "login";
+    document.getElementById("panel-login").classList.toggle("hidden", !isLogin);
+    document.getElementById("panel-register").classList.toggle("hidden", isLogin);
+    document.getElementById("tab-login").classList.toggle("border-black", isLogin);
+    document.getElementById("tab-login").classList.toggle("border-transparent", !isLogin);
+    document.getElementById("tab-login").classList.toggle("text-gray-400", !isLogin);
+    document.getElementById("tab-register").classList.toggle("border-black", !isLogin);
+    document.getElementById("tab-register").classList.toggle("border-transparent", isLogin);
+    document.getElementById("tab-register").classList.toggle("text-gray-400", isLogin);
+  }
+  {% if error == "exists" %}showTab("register");{% endif %}
+</script>
+{% endblock %}

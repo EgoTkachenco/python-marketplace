@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Rental Marketplace{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <nav class="bg-white border-b px-6 py-3 flex items-center gap-6">
+    <a href="/web" class="font-bold">rental-marketplace</a>
+    <a href="/web" class="text-sm text-gray-600 hover:text-black">Оголошення</a>
+    {% if current_user %}
+      {% if current_user.role == "landlord" %}
+        <a href="/web/my-listings" class="text-sm text-gray-600 hover:text-black">Мої оголошення</a>
+        <a href="/web/listings/new" class="text-sm text-gray-600 hover:text-black">+ Додати</a>
+      {% else %}
+        <a href="/web/favorites" class="text-sm text-gray-400 hover:text-gray-600">Обране</a>
+        <a href="/web/saved-searches" class="text-sm text-gray-400 hover:text-gray-600">Збережені пошуки</a>
+      {% endif %}
+      <span class="ml-auto text-sm text-gray-500">{{ current_user.username }} ({{ current_user.role.value }})</span>
+      <a href="/web/logout" class="text-sm text-red-600 hover:underline">Вийти</a>
+    {% else %}
+      <a href="/web/login" class="ml-auto text-sm text-blue-600 hover:underline">Увійти</a>
+    {% endif %}
+  </nav>
+  <main class="max-w-3xl mx-auto p-6">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

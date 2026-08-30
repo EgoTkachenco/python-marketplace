@@ -1,0 +1,24 @@
+{% for l in items %}
+<a href="/web/listings/{{ l.id }}" class="block border rounded-lg p-4 bg-white hover:shadow-md hover:border-gray-300 transition">
+  <div class="flex justify-between items-start">
+    <span class="font-semibold">{{ l.title }}</span>
+    <span class="font-semibold whitespace-nowrap ml-3">{{ l.price }} {{ l.currency }}</span>
+  </div>
+  <div class="text-sm text-gray-600 mt-0.5">{{ l.city }}{% if l.district %}, {{ l.district }}{% endif %} · {{ l.rooms }} кімн.</div>
+  <div class="text-sm text-gray-500 mt-1 line-clamp-2">{{ l.description }}</div>
+  <div class="text-xs text-gray-400 mt-2">власник: {{ l.owner.username }}</div>
+</a>
+{% else %}
+<p class="text-gray-500 text-sm">Нічого не знайдено.</p>
+{% endfor %}
+
+{% if next_cursor %}
+<button
+  class="w-full border rounded p-2 text-sm text-gray-600 hover:bg-gray-100"
+  hx-get="/web?cursor={{ next_cursor }}{% if city %}&city={{ city }}{% endif %}{% if price_min %}&price_min={{ price_min }}{% endif %}{% if price_max %}&price_max={{ price_max }}{% endif %}{% if rooms %}&rooms={{ rooms }}{% endif %}"
+  hx-target="this"
+  hx-swap="outerHTML"
+>
+  Завантажити ще
+</button>
+{% endif %}

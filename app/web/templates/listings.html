@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-xl font-bold mb-4">Оголошення</h1>
+
+<form
+  class="flex flex-wrap gap-2 mb-4"
+  hx-get="/web"
+  hx-target="#listings-list"
+  hx-swap="innerHTML"
+  hx-push-url="true"
+>
+  <input name="city" value="{{ city or '' }}" placeholder="місто" class="border rounded px-2 py-1 text-sm">
+  <input name="price_min" value="{{ price_min or '' }}" placeholder="ціна від" type="number" class="border rounded px-2 py-1 text-sm w-28">
+  <input name="price_max" value="{{ price_max or '' }}" placeholder="ціна до" type="number" class="border rounded px-2 py-1 text-sm w-28">
+  <input name="rooms" value="{{ rooms or '' }}" placeholder="кімнат" type="number" class="border rounded px-2 py-1 text-sm w-24">
+  <button class="bg-black text-white rounded px-3 py-1 text-sm">Пошук</button>
+</form>
+
+<div id="listings-list" class="flex flex-col gap-3">
+  {% include "_listing_items.html" %}
+</div>
+{% endblock %}

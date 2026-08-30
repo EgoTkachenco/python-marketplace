@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/web" class="text-sm text-gray-500 hover:underline">&larr; до списку</a>
+
+<div class="bg-white border rounded-lg p-6 mt-3">
+  <div class="flex justify-between items-start">
+    <h1 class="text-xl font-bold">{{ l.title }}</h1>
+    <span class="text-lg font-semibold">{{ l.price }} {{ l.currency }}</span>
+  </div>
+  <div class="text-sm text-gray-600 mt-1">{{ l.city }}{% if l.district %}, {{ l.district }}{% endif %} · {{ l.rooms }} кімн.</div>
+  <p class="text-sm text-gray-700 mt-4">{{ l.description }}</p>
+  <div class="text-xs text-gray-400 mt-4">власник: {{ l.owner.username }}</div>
+
+  <div class="flex gap-2 mt-6">
+    <button
+      disabled
+      title="Скоро: домен favorites"
+      class="border rounded px-3 py-2 text-sm text-gray-400 cursor-not-allowed"
+    >
+      ♡ Додати в обране
+    </button>
+    <button
+      disabled
+      title="Скоро: домен bookings — тримати 15 хв"
+      class="border rounded px-3 py-2 text-sm text-gray-400 cursor-not-allowed"
+    >
+      Забронювати перегляд
+    </button>
+  </div>
+</div>
+{% endblock %}
